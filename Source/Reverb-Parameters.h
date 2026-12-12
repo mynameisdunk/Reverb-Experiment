@@ -24,7 +24,7 @@ namespace ReverbParameters {
 
     static constexpr std::array<int, numDiffusers> seeds {101, 202, 303, 404, 505 };
 
-    static constexpr std::array<int, numDiffusers> delayTimesMs {48, 96, 192, 384, 768};
+    static constexpr std::array<int, numDiffusers> delayTimesMs {20, 34, 58, 98, 167};
                                                 // Doubling base number
     static constexpr std::array<int, numDiffusers> delayTimesMsTwo {40, 72, 130, 233, 420};
                                                 // Multiply base by ~1.8 (convert to nearest whole number)
@@ -32,6 +32,8 @@ namespace ReverbParameters {
                     // Can multiple versions of this delayTime array exist to allow for presets so small medium and large all begin with different starting sizes?  I should research and see what types of reverbs use what pattern of delay time values. Different types of places probably use different number values..
 
 static constexpr std::array<int, numChannels> reverbTimesMs {100, 113, 129, 141, 157, 173, 189, 199};
+
+static constexpr std::array<float, numDiffusers> earlyWeightings {0.1f, 0.3f, 0.3f, 0.2f, 0.1f};
 
 }
 

@@ -25,6 +25,9 @@ class ReverbTest {
     
     
     void prepare(double sampleRate){
+        
+        this ->sampleRate = sampleRate;
+        
         for (int d = 0; d < numDiffusers; ++d){
             diffuser[d].prepare(sampleRate);
         }
@@ -54,7 +57,10 @@ class ReverbTest {
         
         for (int d = 1; d < numDiffusers; ++d){
             diffused = diffuser[d].process(diffused);
+            earlyReflections[d] = diffused;
         }
+        
+        weightReflections();
         
         pushSamples(diffused + feedbackBlock);
         samplesBlock delayed = popSamples();
@@ -62,7 +68,9 @@ class ReverbTest {
         
         Householder<float, numChannels>::inPlace(feedbackBlock.data());
         
-        return sumToMono(delayed);
+        auto output = delayed + summedReflections;
+        
+        return sumToMono(output);
     }
     
     
@@ -70,6 +78,9 @@ class ReverbTest {
         for (int d = 0; d < numDiffusers; ++d){
             diffuser[d].reset();
         }
+        
+        multiDelay.reset();
+        feedbackBlock.fill (0.0f);
     }
     
     private:
@@ -95,6 +106,20 @@ class ReverbTest {
             return output;
         }
     
+    
+    void weightReflections(){
+        
+        summedReflections.fill (0.0f);
+        
+        for (int d = 0; d < numDiffusers; ++d){
+            earlyReflections[d] = earlyReflections[d] * ReverbParameters::earlyWeightings[d];
+        }
+        
+        for (int d = 0; d < numDiffusers; ++d){
+            summedReflections = summedReflections + earlyReflections[d];
+        }
+    }
+    
     int msToSamples(float value){return (int) (value * sampleRate /1000);}
     
     samplesBlock inputBlock{};
@@ -117,4 +142,6 @@ class ReverbTest {
     
     samplesBlock feedbackBlock{};
     samplesBlock output{};
+    samplesBlock summedReflections{};
+    std::array<samplesBlock, numDiffusers> earlyReflections{};
 };
