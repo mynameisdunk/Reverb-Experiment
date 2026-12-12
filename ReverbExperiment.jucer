@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<JUCERPROJECT id="bko07o" name="ReverbExperiment" projectType="audioplug" useAppConfig="0"
+              addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1" companyName="DunkBuilt"
+              pluginManufacturerCode="DUNK" pluginCode="REEX" cppLanguageStandard="20">
+  <MAINGROUP id="D07LQe" name="ReverbExperiment">
+    <GROUP id="{52B9D58D-CED5-2127-A51B-AA333316A569}" name="Assets">
+      <FILE id="sN1m3O" name="GoogleSansCode-Bold.ttf" compile="0" resource="1"
+            file="Project Resources/GoogleSansCode-Bold.ttf"/>
+      <FILE id="QubMAy" name="Logo V1.png" compile="0" resource="1" file="Project Resources/Logo V1.png"/>
+    </GROUP>
+    <GROUP id="{F98253F4-256F-CDBA-26C5-BCAAF379A877}" name="Source">
+      <FILE id="VMvgbz" name="Compander.cpp" compile="1" resource="0" file="Source/Compander.cpp"/>
+      <FILE id="tWGGDh" name="Compander.h" compile="0" resource="0" file="Source/Compander.h"/>
+      <FILE id="GptUbC" name="LFO.cpp" compile="1" resource="0" file="Source/LFO.cpp"/>
+      <FILE id="jmeHRF" name="LFO.h" compile="0" resource="0" file="Source/LFO.h"/>
+      <FILE id="KCSxKT" name="LookAndFeel.cpp" compile="1" resource="0" file="Source/LookAndFeel.cpp"/>
+      <FILE id="tHhEAG" name="LookAndFeel.h" compile="0" resource="0" file="Source/LookAndFeel.h"
+            xcodeResource="1"/>
+      <FILE id="ht0IJR" name="Mix-Matrix.h" compile="0" resource="0" file="Source/Mix-Matrix.h"/>
+      <FILE id="HWtapa" name="Multi-Channel-Diffusion.h" compile="0" resource="0"
+            file="Source/Multi-Channel-Diffusion.h"/>
+      <FILE id="CNfAkz" name="Parameters.cpp" compile="1" resource="0" file="Source/Parameters.cpp"/>
+      <FILE id="XhKccO" name="Parameters.h" compile="0" resource="0" file="Source/Parameters.h"/>
+      <FILE id="yyVFEC" name="PluginEditor.cpp" compile="1" resource="0"
+            file="Source/PluginEditor.cpp"/>
+      <FILE id="RdTr83" name="PluginEditor.h" compile="0" resource="0" file="Source/PluginEditor.h"/>
+      <FILE id="Swn8Zi" name="PluginProcessor.cpp" compile="1" resource="0"
+            file="Source/PluginProcessor.cpp"/>
+      <FILE id="S6DLik" name="PluginProcessor.h" compile="0" resource="0"
+            file="Source/PluginProcessor.h"/>
+      <FILE id="WJ689l" name="Reverb-Example.h" compile="0" resource="0"
+            file="Source/Reverb-Example.h"/>
+      <FILE id="XZIGII" name="Reverb-Parameters.h" compile="0" resource="0"
+            file="Source/Reverb-Parameters.h"/>
+      <FILE id="VnKTde" name="Reverb-Test.h" compile="0" resource="0" file="Source/Reverb-Test.h"/>
+      <FILE id="tgi1ub" name="RotaryKnob.cpp" compile="1" resource="0" file="Source/RotaryKnob.cpp"/>
+      <FILE id="eZPxeN" name="RotaryKnob.h" compile="0" resource="0" file="Source/RotaryKnob.h"/>
+      <FILE id="spoK3R" name="Shuffle-Invert.h" compile="0" resource="0"
+            file="Source/Shuffle-Invert.h"/>
+    </GROUP>
+  </MAINGROUP>
+  <MODULES>
+    <MODULE id="juce_audio_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_devices" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_formats" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_plugin_client" showAllCode="1" useLocalCopy="0"
+            useGlobalPath="1"/>
+    <MODULE id="juce_audio_processors" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_processors_headless" showAllCode="1" useLocalCopy="0"
+            useGlobalPath="1"/>
+    <MODULE id="juce_audio_utils" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_core" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_data_structures" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_dsp" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_events" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_graphics" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_gui_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_gui_extra" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+  </MODULES>
+  <JUCEOPTIONS JUCE_STRICT_REFCOUNTEDPOINTER="1" JUCE_VST3_CAN_REPLACE_VST2="0"/>
+  <EXPORTFORMATS>
+    <XCODE_MAC targetFolder="Builds/MacOSX">
+      <CONFIGURATIONS>
+        <CONFIGURATION isDebug="1" name="Debug" targetName="ReverbExperiment" headerPath="/Users/harry/Jucing/My Projects/ReverbExperiment/Extra Modules/basics-main/include/signalsmith-basics&#10;&#10;/Users/harry/Jucing/My Projects/ReverbExperiment/Extra Modules/dsp&#10;"/>
+        <CONFIGURATION isDebug="0" name="Release" targetName="ReverbExperiment" headerPath="/Users/harry/Jucing/My Projects/ReverbExperiment/Extra Modules/basics-main/include/signalsmith-basics&#10;&#10;/Users/harry/Jucing/My Projects/ReverbExperiment/Extra Modules/dsp"/>
+      </CONFIGURATIONS>
+      <MODULEPATHS>
+        <MODULEPATH id="juce_audio_basics" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_audio_devices" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_audio_formats" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_audio_utils" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_core" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_data_structures" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_events" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_graphics" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_gui_basics" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_gui_extra" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors_headless" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_dsp" path="../../../JUCE/modules"/>
+        <MODULEPATH id="juce_audio_plugin_client" path="../../../JUCE/modules"/>
+      </MODULEPATHS>
+    </XCODE_MAC>
+  </EXPORTFORMATS>
+</JUCERPROJECT>

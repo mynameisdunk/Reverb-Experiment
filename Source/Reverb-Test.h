@@ -1,0 +1,120 @@
+/*
+  ==============================================================================
+
+    Reverb-Test.h
+    Created: 8 Dec 2026 2:43:40pm
+    Author:  Harry Dunk
+
+  ==============================================================================
+*/
+
+#pragma once
+
+#include <JuceHeader.h>
+#include "Multi-Channel-Diffusion.h"
+#include "Reverb-Parameters.h"
+
+class ReverbTest {
+    
+    public:
+    
+    using samplesBlock = ReverbParameters::samplesBlock;
+    static constexpr int numDiffusers = ReverbParameters::numDiffusers;
+    static constexpr int numChannels = ReverbParameters::numChannels;
+    static constexpr int maxDelayMs = ReverbParameters::maxDelayMs;
+    
+    
+    void prepare(double sampleRate){
+        for (int d = 0; d < numDiffusers; ++d){
+            diffuser[d].prepare(sampleRate);
+        }
+        
+        maxDelaySamples = msToSamples(maxDelayMs);
+        multiDelay.resize(numChannels, maxDelaySamples);
+        
+        for (int d = 0; d < numChannels; ++d){
+            reverbTimes[d] = msToSamples(ReverbParameters::reverbTimesMs[d]);
+        }
+        
+        
+    }
+    
+    void update(float diffusionParam, float feedbackAmount){
+        for (int d = 0; d < numDiffusers; ++d){
+            diffuser[d].update(diffusionParam);
+        }
+        
+        feedback = juce::jmin(feedbackAmount, maxFeedback);
+    }
+    
+    float process(float input){
+        
+        inputBlock.fill(input);
+        auto diffused = diffuser[0].process(inputBlock);
+        
+        for (int d = 1; d < numDiffusers; ++d){
+            diffused = diffuser[d].process(diffused);
+        }
+        
+        pushSamples(diffused + feedbackBlock);
+        samplesBlock delayed = popSamples();
+        feedbackBlock = delayed * feedback;
+        
+        Householder<float, numChannels>::inPlace(feedbackBlock.data());
+        
+        return sumToMono(delayed);
+    }
+    
+    
+    void reset(){
+        for (int d = 0; d < numDiffusers; ++d){
+            diffuser[d].reset();
+        }
+    }
+    
+    private:
+    
+    float sumToMono (const samplesBlock& samples)
+    {
+        constexpr float scale = 1.0f / numChannels;   // 1/8
+
+        float mono = 0.0f;
+        for (int c = 0; c < numChannels; ++c)
+            mono += samples[c] * scale;
+
+        return mono;
+    }
+    
+    
+    void pushSamples(samplesBlock input){
+            multiDelay.write(input);
+        }
+        
+    samplesBlock popSamples(){
+            multiDelay.readMulti(reverbTimes, output);
+            return output;
+        }
+    
+    int msToSamples(float value){return (int) (value * sampleRate /1000);}
+    
+    samplesBlock inputBlock{};
+
+
+    std::array<MultiChannelDiffusion, numDiffusers> diffuser { MultiChannelDiffusion (0),
+                                                     MultiChannelDiffusion (1),
+                                                     MultiChannelDiffusion (2),
+                                                     MultiChannelDiffusion (3),
+                                                     MultiChannelDiffusion (4) };
+    
+    signalsmith::delay::MultiDelay<float> multiDelay;
+    
+    double sampleRate = 44100;
+    double maxDelaySamples = 0;
+    float feedback = 0.0f;
+    static constexpr float maxFeedback = 0.98f;
+    
+    std::array<float, numChannels> reverbTimes;
+    
+    samplesBlock feedbackBlock{};
+    samplesBlock output{};
+};
