@@ -147,7 +147,7 @@ void ReverbExperimentAudioProcessor::processBlock (juce::AudioBuffer<float>& buf
     
     params.update();
     params.smoothen();
-    mReverb.update(1.0f, 0.85f);
+    mReverb.update(1.0f, 0.75f);
                         // TEMPORARY VALUES
     
     for (int samp = 0; samp < buffer.getNumSamples(); ++samp )
@@ -173,8 +173,8 @@ void ReverbExperimentAudioProcessor::processBlock (juce::AudioBuffer<float>& buf
             
             wetL = mono; wetR = mono;
             
-            outputL = dryL + (0.2f * wetL);
-            outputR = dryR + (0.2f * wetR);
+            outputL = dryL + wetL;
+            outputR = dryR + wetR;
             
             // FIXED MIX VALUES WILL BECOME PARAMETER
         

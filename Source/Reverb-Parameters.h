@@ -22,22 +22,26 @@ namespace ReverbParameters {
 
     using samplesBlock = std::array<float, numChannels>;
 
+    // Random Genenator Seeds
     static constexpr std::array<int, numDiffusers> seeds {101, 202, 303, 404, 505 };
 
-    static constexpr std::array<int, numDiffusers> delayTimesMs {20, 34, 58, 98, 167};
-                                                // Doubling base number
-    static constexpr std::array<int, numDiffusers> delayTimesMsTwo {40, 72, 130, 233, 420};
-                                                // Multiply base by ~1.8 (convert to nearest whole number)
+    // Diffuser Delay Times
+    static constexpr std::array<int, numDiffusers> delayTimesMs {0, 0, 8, 15, 25};
 
-                    // Can multiple versions of this delayTime array exist to allow for presets so small medium and large all begin with different starting sizes?  I should research and see what types of reverbs use what pattern of delay time values. Different types of places probably use different number values..
 
+// Reverb Multi Delay Block Times
 static constexpr std::array<int, numChannels> reverbTimesMs {100, 113, 129, 141, 157, 173, 189, 199};
+//static constexpr std::array<int, numChannels> reverbTimesMsShort {4, 6, 9, 11, 13, 19, 21, 25};
 
-static constexpr std::array<float, numDiffusers> earlyWeightings {0.1f, 0.3f, 0.3f, 0.2f, 0.1f};
+static constexpr std::array<float, numChannels> reverbTimesMsShort {4.22, 6.37, 9.53, 11.77, 13.53, 19.13, 21.76, 25.36};
+
+// Weightings for Early Reflections
+static constexpr std::array<float, numDiffusers> earlyWeightings {0.0f, 0.3f, 0.3f, 0.2f, 0.1f};
 
 }
 
 
+// OPERATOR OVERLOADS
 inline ReverbParameters::samplesBlock operator* (ReverbParameters::samplesBlock block, float gain)
 {
     for (auto& sample : block)
@@ -45,7 +49,7 @@ inline ReverbParameters::samplesBlock operator* (ReverbParameters::samplesBlock 
 
     return block;
 }
-// overload the * operator to allow for multiplication of sample blocks
+
 
 inline ReverbParameters::samplesBlock operator+ (ReverbParameters::samplesBlock a,
                                                  const ReverbParameters::samplesBlock& b)
@@ -54,4 +58,25 @@ inline ReverbParameters::samplesBlock operator+ (ReverbParameters::samplesBlock 
         a[c] += b[c];
 
     return a;
+}
+
+
+// ENSURE PRIME NUMBER IS IN USE
+inline bool isPrime (int n)
+{
+    if (n < 2) return false;
+
+    for (int i = 2; i * i <= n; ++i)
+        if (n % i == 0)
+            return false;
+
+    return true;
+}
+
+inline int nextPrime (int n)
+{
+    while (! isPrime (n))
+        ++n;
+
+    return n;
 }

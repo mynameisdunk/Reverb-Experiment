@@ -35,8 +35,9 @@ class ReverbTest {
         maxDelaySamples = msToSamples(maxDelayMs);
         multiDelay.resize(numChannels, maxDelaySamples);
         
-        for (int d = 0; d < numChannels; ++d){
-            reverbTimes[d] = msToSamples(ReverbParameters::reverbTimesMs[d]);
+        for (int c = 0; c < numChannels; ++c){
+            reverbTimes[c] = nextPrime(msToSamples(ReverbParameters::reverbTimesMsShort[c]));
+                                   // THIS IS WHERE TO CHANGE THE REVERB DELAY BLOCK TIMES
         }
         
         
@@ -58,8 +59,29 @@ class ReverbTest {
         for (int d = 1; d < numDiffusers; ++d){
             diffused = diffuser[d].process(diffused);
             earlyReflections[d] = diffused;
+            
         }
         
+        /*
+        // ========================================================================
+        // EARLY REFLECTIONS DBG
+        for (int d = 0; d < numDiffusers; ++d)
+            for (int c = 0; c < numChannels; ++c)
+                peaks[d] = std::max (peaks[d], std::abs (earlyReflections[d][c]));
+
+        if (++debugCounter >= (int) sampleRate)
+        {
+            debugCounter = 0;
+
+            for (int d = 0; d < numDiffusers; ++d)
+                DBG ("diffuser " << d << " peak: " << peaks[d]);
+
+            peaks.fill (0.0f);   // start again for the next second
+        }
+        
+        // ========================================================================
+        */
+         
         weightReflections();
         
         pushSamples(diffused + feedbackBlock);
@@ -69,6 +91,10 @@ class ReverbTest {
         Householder<float, numChannels>::inPlace(feedbackBlock.data());
         
         auto output = delayed + summedReflections;
+        
+
+
+        
         
         return sumToMono(output);
     }
@@ -81,6 +107,7 @@ class ReverbTest {
         
         multiDelay.reset();
         feedbackBlock.fill (0.0f);
+        inputBlock.fill(0.0f);
     }
     
     private:
@@ -144,4 +171,9 @@ class ReverbTest {
     samplesBlock output{};
     samplesBlock summedReflections{};
     std::array<samplesBlock, numDiffusers> earlyReflections{};
+    
+    
+    // DEBUGGING
+    std::array<float, numDiffusers> peaks {};
+    int debugCounter = 0;
 };

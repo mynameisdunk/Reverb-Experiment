@@ -34,8 +34,11 @@ class MultiChannelDiffusion {
         this->sampleRate = sampleRate;
         maxDelaySamples = msToSamples(ReverbParameters::maxDelayMs);
         
+        if (delayTimeMs == 0){ bypassStage = true;}
+        
         delayInSamples = msToSamples(delayTimeMs);
         jassert (delayInSamples >= 0 && delayInSamples < maxDelaySamples);
+        
                  
         multiDelay.resize(numChannels, maxDelaySamples);
         setDelayTimes();
@@ -51,9 +54,13 @@ class MultiChannelDiffusion {
             delayInSamples = newDelaySamples;
             setDelayTimes();
         }
+        if (delayTimeMs == 0){ bypassStage = true;}
     }
     
     samplesBlock process(samplesBlock inputSamples){
+        
+        if (bypassStage){return inputSamples;};
+        
         pushSamples(inputSamples);
         auto delayedSamples = popSamples();
         auto shuffledSamples = shuffler.shuffleSamples(delayedSamples);
@@ -79,6 +86,8 @@ class MultiChannelDiffusion {
         }
     
     void setDelayTimes(){
+        if (bypassStage) return;
+        
         for (int c = 0; c < numChannels; ++c)
             delayTimes[c] = delayInSamples * (c + 1) / (float)numChannels;
         varyDelayTimes();
@@ -94,6 +103,7 @@ class MultiChannelDiffusion {
             randomShiftValue = random.nextInt(bandSize-1) / 2.0f;
             
             delayTimes[c] -= randomShiftValue;
+
         }
     }
     
@@ -110,6 +120,8 @@ class MultiChannelDiffusion {
     
     int randomShiftValue;
     int randomSeed = 0;
+    
+    bool bypassStage = false;
     
     std::array<float, numChannels> delayTimes {};
     
