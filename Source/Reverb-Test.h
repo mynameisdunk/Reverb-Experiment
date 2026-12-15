@@ -24,91 +24,13 @@ class ReverbTest {
     static constexpr int maxDelayMs = ReverbParameters::maxDelayMs;
     
     
-    void prepare(double sampleRate){
-        
-        this ->sampleRate = sampleRate;
-        
-        for (int d = 0; d < numDiffusers; ++d){
-            diffuser[d].prepare(sampleRate);
-        }
-        
-        maxDelaySamples = msToSamples(maxDelayMs);
-        multiDelay.resize(numChannels, maxDelaySamples);
-        
-        for (int c = 0; c < numChannels; ++c){
-            reverbTimes[c] = nextPrime(msToSamples(ReverbParameters::reverbTimesMsShort[c]));
-                                   // THIS IS WHERE TO CHANGE THE REVERB DELAY BLOCK TIMES
-        }
-        
-        
-    }
+    void prepare(double sampleRate, juce::dsp::ProcessSpec spec, float lowPassCutoff, float highPassCutoff);
     
-    void update(float diffusionParam, float feedbackAmount){
-        for (int d = 0; d < numDiffusers; ++d){
-            diffuser[d].update(diffusionParam);
-        }
-        
-        feedback = juce::jmin(feedbackAmount, maxFeedback);
-    }
+    void update(float feedbackAmount, float lowPassCutoff, float highPassCutoff);
     
-    float process(float input){
-        
-        inputBlock.fill(input);
-        auto diffused = diffuser[0].process(inputBlock);
-        
-        for (int d = 1; d < numDiffusers; ++d){
-            diffused = diffuser[d].process(diffused);
-            earlyReflections[d] = diffused;
-            
-        }
-        
-        /*
-        // ========================================================================
-        // EARLY REFLECTIONS DBG
-        for (int d = 0; d < numDiffusers; ++d)
-            for (int c = 0; c < numChannels; ++c)
-                peaks[d] = std::max (peaks[d], std::abs (earlyReflections[d][c]));
-
-        if (++debugCounter >= (int) sampleRate)
-        {
-            debugCounter = 0;
-
-            for (int d = 0; d < numDiffusers; ++d)
-                DBG ("diffuser " << d << " peak: " << peaks[d]);
-
-            peaks.fill (0.0f);   // start again for the next second
-        }
-        
-        // ========================================================================
-        */
-         
-        weightReflections();
-        
-        pushSamples(diffused + feedbackBlock);
-        samplesBlock delayed = popSamples();
-        feedbackBlock = delayed * feedback;
-        
-        Householder<float, numChannels>::inPlace(feedbackBlock.data());
-        
-        auto output = delayed + summedReflections;
-        
-
-
-        
-        
-        return sumToMono(output);
-    }
+    float process(float input);
     
-    
-    void reset(){
-        for (int d = 0; d < numDiffusers; ++d){
-            diffuser[d].reset();
-        }
-        
-        multiDelay.reset();
-        feedbackBlock.fill (0.0f);
-        inputBlock.fill(0.0f);
-    }
+    void reset();
     
     private:
     
@@ -171,6 +93,9 @@ class ReverbTest {
     samplesBlock output{};
     samplesBlock summedReflections{};
     std::array<samplesBlock, numDiffusers> earlyReflections{};
+    
+    juce::dsp::StateVariableTPTFilter<float> lowPassFilter;
+    juce::dsp::StateVariableTPTFilter<float> highPassFilter;
     
     
     // DEBUGGING

@@ -15,6 +15,7 @@
 #include "Shuffle-Invert.h"
 #include "Reverb-Parameters.h"
 #include "Mix-Matrix.h"
+#include "LFO.h"
 
 class MultiChannelDiffusion {
     
@@ -34,6 +35,9 @@ class MultiChannelDiffusion {
         this->sampleRate = sampleRate;
         maxDelaySamples = msToSamples(ReverbParameters::maxDelayMs);
         
+        lfo.prepare(sampleRate);
+        lfo.setFrequency(ReverbParameters::lfoFrequency);
+        
         if (delayTimeMs == 0){ bypassStage = true;}
         
         delayInSamples = msToSamples(delayTimeMs);
@@ -47,8 +51,8 @@ class MultiChannelDiffusion {
         
     }
     
-    void update(float diffusionParam){
-        int newDelaySamples = std::min (msToSamples (delayTimeMs * diffusionParam), maxDelaySamples);
+    void update(){
+        int newDelaySamples = std::min (msToSamples (delayTimeMs), maxDelaySamples);
 
         if (newDelaySamples != delayInSamples) {
             delayInSamples = newDelaySamples;
@@ -61,8 +65,24 @@ class MultiChannelDiffusion {
         
         if (bypassStage){return inputSamples;};
         
+        lfoValue = lfo.process();
+        scaleLfoValue();
+        
+        for (int c = 0; c < numChannels; ++c){
+            modulatedDelayTimes[c] = std::max(1.0f, (delayTimes[c] + lfoValue));
+            
+//            if (c ==0){DBG(modulatedDelayTimes[c]);}
+        }
+        
+//        DBG(lfoValue);
+        
         pushSamples(inputSamples);
         auto delayedSamples = popSamples();
+        
+        for (int c = 0; c < numChannels; ++c){
+           modulatedDelayTimes[c] = delayTimes[c];
+        }
+        
         auto shuffledSamples = shuffler.shuffleSamples(delayedSamples);
         Hadamard<float, numChannels>::inPlace(shuffledSamples.data());
         
@@ -72,6 +92,7 @@ class MultiChannelDiffusion {
     
     void reset(){
         multiDelay.reset();
+        lfoValue = 0.0f;
     }
     
     private:
@@ -81,7 +102,7 @@ class MultiChannelDiffusion {
         }
         
     samplesBlock popSamples(){
-            multiDelay.readMulti(delayTimes, output);
+            multiDelay.readMulti(modulatedDelayTimes, output);
             return output;
         }
     
@@ -109,9 +130,12 @@ class MultiChannelDiffusion {
     
     int msToSamples(float value){return (int) (value * sampleRate /1000);}
     
-    
-    
+    void scaleLfoValue(){
+        lfoValue *= ReverbParameters::lfoScaler;
+//        DBG (lfoValue);
+    }
 
+    float lfoValue = 0.0f;
     
     double sampleRate = 44000;
     int delayTimeMs = 0;
@@ -124,10 +148,13 @@ class MultiChannelDiffusion {
     bool bypassStage = false;
     
     std::array<float, numChannels> delayTimes {};
+    std::array<float, numChannels> modulatedDelayTimes {};
     
     samplesBlock output;
     
     signalsmith::delay::MultiDelay<float> multiDelay;
     
     ShuffleInvert shuffler;
+    
+    sineLFO lfo;
 };

@@ -30,13 +30,17 @@ namespace ReverbParameters {
 
 
 // Reverb Multi Delay Block Times
-static constexpr std::array<int, numChannels> reverbTimesMs {100, 113, 129, 141, 157, 173, 189, 199};
+
+//static constexpr std::array<int, numChannels> reverbTimesMs {100, 113, 129, 141, 157, 173, 189, 199};
 //static constexpr std::array<int, numChannels> reverbTimesMsShort {4, 6, 9, 11, 13, 19, 21, 25};
 
 static constexpr std::array<float, numChannels> reverbTimesMsShort {4.22, 6.37, 9.53, 11.77, 13.53, 19.13, 21.76, 25.36};
 
 // Weightings for Early Reflections
 static constexpr std::array<float, numDiffusers> earlyWeightings {0.0f, 0.3f, 0.3f, 0.2f, 0.1f};
+
+static constexpr float lfoFrequency = 1;
+static constexpr int lfoScaler = 25;
 
 }
 

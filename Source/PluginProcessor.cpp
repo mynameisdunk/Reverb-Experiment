@@ -102,13 +102,13 @@ void ReverbExperimentAudioProcessor::prepareToPlay (double sampleRate, int sampl
     params.prepareToPlay(sampleRate);
     params.reset();
     
-    juce::dsp::ProcessSpec spec;
-    spec.sampleRate = sampleRate;
-    spec.maximumBlockSize = juce::uint32(samplesPerBlock);
-    spec.numChannels = 2;
+    juce::dsp::ProcessSpec multiChannelSpec;
+    multiChannelSpec.sampleRate = sampleRate;
+    multiChannelSpec.maximumBlockSize = juce::uint32(samplesPerBlock);
+    multiChannelSpec.numChannels = ReverbParameters::numChannels;
     
 // REVERB
-    mReverb.prepare(sampleRate);
+    mReverb.prepare(sampleRate, multiChannelSpec, params.brightness, params.highPassCutoff);
         
     
 // COMPANDER
@@ -147,8 +147,8 @@ void ReverbExperimentAudioProcessor::processBlock (juce::AudioBuffer<float>& buf
     
     params.update();
     params.smoothen();
-    mReverb.update(1.0f, 0.75f);
-                        // TEMPORARY VALUES
+    mReverb.update(params.reverbFeedback, params.brightness, params.highPassCutoff);
+                        
     
     for (int samp = 0; samp < buffer.getNumSamples(); ++samp )
         {
@@ -178,8 +178,13 @@ void ReverbExperimentAudioProcessor::processBlock (juce::AudioBuffer<float>& buf
             
             // FIXED MIX VALUES WILL BECOME PARAMETER
         
-            channelDataL[samp] =  outputL * params.outputGain;
-            channelDataR[samp] =  outputR * params.outputGain;
+            channelDataL[samp] =  outputL ;
+            channelDataR[samp] =  outputR ;
+            
+            if (params.bypassed){
+                channelDataL[samp] = dryL;
+                channelDataR[samp] = dryR;
+            }
             
             
             

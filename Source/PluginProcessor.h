@@ -12,6 +12,7 @@
 #include "Parameters.h"
 #include "Reverb-Example.h"
 #include "Reverb-Test.h"
+#include "Reverb-Parameters.h"
 
 
 //==============================================================================

@@ -17,12 +17,12 @@
 ReverbExperimentAudioProcessorEditor::ReverbExperimentAudioProcessorEditor (ReverbExperimentAudioProcessor& p)
     : AudioProcessorEditor (&p), audioProcessor (p)
 {
-    addAndMakeVisible(rateKnob);
-    addAndMakeVisible(depthKnob);
-//    addAndMakeVisible(mixKnob);
-    addAndMakeVisible(outputGainKnob);
-    addAndMakeVisible(waveKnob);
-    addAndMakeVisible(pulseWidthKnob);
+//    addAndMakeVisible(rateKnob);
+//    addAndMakeVisible(depthKnob);
+////    addAndMakeVisible(mixKnob);
+//    addAndMakeVisible(outputGainKnob);
+//    addAndMakeVisible(waveKnob);
+//    addAndMakeVisible(pulseWidthKnob);
 
     juce::LookAndFeel::setDefaultLookAndFeel(RotaryKnobLookAndFeel::get());
     
@@ -155,12 +155,12 @@ void ReverbExperimentAudioProcessorEditor::resized()
 {
 //    auto bounds = getLocalBounds();
     
-    rateKnob.setBounds(32, 35, 100, 116);
-    depthKnob.setBounds(rateKnob.getRight() + 32, 35, 100, 116);
-    outputGainKnob.setBounds(depthKnob.getX(), depthKnob.getBottom() + 10, 100, 116);
-    waveKnob.setBounds(rateKnob.getX(), rateKnob.getBottom() + 10, 100, 116);
-    pulseWidthKnob.setBounds(118, 120, 60, 76);
-    
+//    rateKnob.setBounds(32, 35, 100, 116);
+//    depthKnob.setBounds(rateKnob.getRight() + 32, 35, 100, 116);
+//    outputGainKnob.setBounds(depthKnob.getX(), depthKnob.getBottom() + 10, 100, 116);
+//    waveKnob.setBounds(rateKnob.getX(), rateKnob.getBottom() + 10, 100, 116);
+//    pulseWidthKnob.setBounds(118, 120, 60, 76);
+//    
 //    mixKnob.setBounds(108, 126, 80, 96);
     bypassButton.setBounds(88, 398, 120, 60);
     // This is generally where you'll want to lay out the positions of any
