@@ -21,7 +21,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout Parameters::createParameterL
 {
     juce::AudioProcessorValueTreeState::ParameterLayout layout;
     
-    layout.add(std::make_unique<juce::AudioParameterFloat>(reverbFeedbackParamID, "Dampening", juce::NormalisableRange<float> {0.6f, 0.95f, 0.01f}, 0.5f));
+    layout.add(std::make_unique<juce::AudioParameterFloat>(reverbFeedbackParamID, "Dampening", juce::NormalisableRange<float> {0.6f, 0.95f, 0.01f, 1.8f}, 0.5f));
 
     layout.add(std::make_unique<juce::AudioParameterFloat>(brightnessParamID, "Brightness", juce::NormalisableRange<float>{5000.0f, 15000.0f, 1.0f}, 8000.0f));
     

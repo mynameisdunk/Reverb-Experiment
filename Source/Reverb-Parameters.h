@@ -28,6 +28,7 @@ namespace ReverbParameters {
     // Diffuser Delay Times
     static constexpr std::array<int, numDiffusers> delayTimesMs {0, 0, 8, 15, 25};
 
+    static constexpr std::array<float, numDiffusers> lfoOffset { -0.7f, -0.3f, 0.0f, 0.4f, 0.8f};
 
 // Reverb Multi Delay Block Times
 

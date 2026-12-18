@@ -182,7 +182,7 @@ void ReverbExperimentAudioProcessor::processBlock (juce::AudioBuffer<float>& buf
             channelDataR[samp] =  outputR ;
             
             if (params.bypassed){
-                channelDataL[samp] = dryL;
+                channelDataL[samp] = dryL;s
                 channelDataR[samp] = dryR;
             }
             

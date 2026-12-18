@@ -8,7 +8,7 @@ public:
     
     static constexpr float twoPi = juce::MathConstants<float>::twoPi;
     
-    void prepare(float sampleRate);
+    void prepare(float sampleRate, float offset);
     void setFrequency (float frequencyHz);
     float process(); // Literally the LFO code
     void reset();

@@ -11,11 +11,15 @@ sineLFO::sineLFO()
         mSampleRate = 44100.0f;
     }
     
-void sineLFO::prepare(float sampleRate)
+void sineLFO::prepare(float sampleRate, float offset)
     {
         mSampleRate = sampleRate;
         
         calculateIncrement();
+    
+        mPhase = offset;
+    
+
     }
     
 void sineLFO::setFrequency (float frequencyHz)
