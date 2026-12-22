@@ -51,7 +51,7 @@ class ReverbTest {
         }
         
     samplesBlock popSamples(){
-            multiDelay.readMulti(reverbTimes, output);
+            multiDelay.readMulti(modulatedDelayTimes, output);
             return output;
         }
     
@@ -80,6 +80,17 @@ class ReverbTest {
                                                      MultiChannelDiffusion (3),
                                                      MultiChannelDiffusion (4) };
     
+    
+    void varyLfoRate(){
+        
+
+        
+        for (int c = 0; c < numChannels; ++c){
+            variedLfoRates[c] = ReverbParameters::lfoFrequency * (1.0f + c * 0.078f);
+        }
+        
+    }
+    
     signalsmith::delay::MultiDelay<float> multiDelay;
     
     double sampleRate = 44100;
@@ -101,4 +112,11 @@ class ReverbTest {
     // DEBUGGING
     std::array<float, numDiffusers> peaks {};
     int debugCounter = 0;
+    
+    std::array<float, numChannels> delayTimes {};
+    
+    std::array<sineLFO, numChannels> lfos;
+    std::array<float, numChannels> modulatedDelayTimes {};
+    
+    std::array<float, numChannels> variedLfoRates{};
 };

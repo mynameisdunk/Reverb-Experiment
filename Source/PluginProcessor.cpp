@@ -173,8 +173,11 @@ void ReverbExperimentAudioProcessor::processBlock (juce::AudioBuffer<float>& buf
             
             wetL = mono; wetR = mono;
             
-            outputL = dryL + wetL;
-            outputR = dryR + wetR;
+            outputL = dryL + 0.5f * wetL;
+            outputR = dryR + 0.5f * wetR;
+            
+//            outputL = wetL;
+//            outputR = wetR;
             
             // FIXED MIX VALUES WILL BECOME PARAMETER
         
@@ -182,7 +185,7 @@ void ReverbExperimentAudioProcessor::processBlock (juce::AudioBuffer<float>& buf
             channelDataR[samp] =  outputR ;
             
             if (params.bypassed){
-                channelDataL[samp] = dryL;s
+                channelDataL[samp] = dryL;
                 channelDataR[samp] = dryR;
             }
             

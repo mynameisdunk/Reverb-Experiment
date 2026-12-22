@@ -43,6 +43,10 @@ class ShuffleInvert {
     private:
     
     std::array<int, numChannels> shuffleOrder{};
-    std::array<int, numChannels> polarity{1, 1, 1, 1, -1, -1, 1, -1};
+    
+    // POLARITY 8 CHANNELS
+//    std::array<int, numChannels> polarity{1, 1, 1, 1, -1, -1, 1, -1};
+    // POLARITY 16 CHANNELS
+    std::array<int, numChannels> polarity{1, 1, 1, 1, -1, -1, 1, -1, -1, 1, 1, -1, 1, -1, 1, -1};
     
 };

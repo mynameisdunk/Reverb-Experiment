@@ -21,10 +21,16 @@ void ReverbTest::prepare(double sampleRate, juce::dsp::ProcessSpec spec, float l
     maxDelaySamples = msToSamples(maxDelayMs);
     multiDelay.resize(numChannels, maxDelaySamples);
     
+    varyLfoRate();
+    
     for (int c = 0; c < numChannels; ++c){
         reverbTimes[c] = nextPrime(msToSamples(ReverbParameters::reverbTimesMsShort[c]));
                                // THIS IS WHERE TO CHANGE THE REVERB DELAY BLOCK TIMES
+        
+        lfos[c].prepare (sampleRate, c / (float) numChannels);
+        lfos[c].setFrequency (variedLfoRates[c]);
     }
+    
     
     lowPassFilter.prepare(spec);
     lowPassFilter.reset();
@@ -56,6 +62,9 @@ float ReverbTest::process(float input){
     for (int c = 0; c < numChannels; ++c){
         auto sample = highPassFilter.processSample(c, inputBlock[c]);
         inputBlock[c] = sample;
+        
+        float mod = lfos[c].process() * ReverbParameters::lfoScaler;
+        modulatedDelayTimes[c] = std::max (1.0f, reverbTimes[c] + mod);
     }
     
 //        debugCounter ++;
@@ -75,7 +84,12 @@ float ReverbTest::process(float input){
     weightReflections();
     
     pushSamples(diffused + feedbackBlock);
-    samplesBlock delayed = popSamples();
+    auto delayed = popSamples();
+    
+//    for (int c = 0; c < numChannels; ++c){
+//       modulatedDelayTimes[c] = delayTimes[c];
+//    }
+    
     feedbackBlock = delayed * feedback;
     
     for (int c = 0; c < numChannels; ++c){
@@ -102,4 +116,8 @@ void ReverbTest::reset(){
     
     lowPassFilter.reset();
     highPassFilter.reset();
+    
+    for (int c = 0; c < numChannels; ++c){
+        lfos[c].reset();
+    }
 }
